@@ -4,7 +4,7 @@
   "local_scripts": {
     "reflect-local/check_producer_tools.py": "8b3633db0bd9f5b6c0e0b0c1b4b4b9d71f1acc60b852990fbca8e8907ece6392",
     "reflect-local/hook.py": "7b743f4ca7cd3afeede891839e4df69f93f9f8c2289cd4c7253d0582b54de421",
-    "reflect-local/measure_extra_content.py": "03826ed70d408450044b8410734ab28a1b575183aeab5696a05fbe64d5066a40",
+    "reflect-local/measure_extra_content.py": "00f59e906d12f7fb2eddeb5fe289dbfd33005ae61e0e903753965febf5f02d52",
     "reflect-local/principles.json": "6ad2ebaac88f5766ea8f09944a2ad2e93c1e33ec966d888d60828a31a2edaf5b"
   },
   "lock_core": true,

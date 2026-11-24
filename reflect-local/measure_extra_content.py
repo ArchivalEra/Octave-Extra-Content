@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Octave-Extra-Content data layer: measure shelf dossiers, tool selftests, releases, and recipes."""
+"""Octave-Extra-Content data layer: measure shelf dossiers, tool selftests, and published releases."""
 from __future__ import annotations
 
 import glob
 import json
 import os
-import shlex
 import subprocess
 import sys
 
@@ -15,22 +14,11 @@ from gate import activate_or_fatal, module_meta  # noqa: E402
 
 MODULE = module_meta(
     "OEC data layer",
-    "Measure package dossiers, tool selftests, published releases, and recipe upstream bytes",
+    "Measure package dossiers, tool selftests, doc counts, retractions, and published releases",
     selftest=False,
 )
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-# Recipe upstream bytes on persistent local disk; omit when absent rather than fabricating 0.
-# Repo HEAD tip never enters FACTS.json (self-mutating input violates replay convergence).
-LLVM_BUNDLE = os.environ.get(
-    "LLVM_BUNDLE",
-    "/mnt/hdd/zcode-projects/LLVM-wasm/release/llvm-wasm-bundle-v0.1.3.tar.gz",
-)
-PYODIDE_CORE = os.environ.get(
-    "PYODIDE_CORE",
-    "/mnt/hdd/octave-wasm-build/symprobe/cache/pyodide-core-314.0.7.tar.bz2",
-)
 _NEEDS_CAP_TOKEN = "".join(chr(c) for c in (0x80FD, 0x529B, 0x5C42, 0x9700, 0x6C42))
 
 
@@ -106,37 +94,6 @@ def _measure_shelf(facts):
         )
 
 
-def _measure_upstream_bytes(facts):
-    """Measure local recipe upstream archives when present on persistent disk."""
-    targets = (
-        (
-            LLVM_BUNDLE,
-            "llvm_bundle_sha",
-            "llvm_bundle_bytes",
-            "recipes/llvm-wasm.md",
-            "LLVM-wasm toolchain bundle",
-        ),
-        (
-            PYODIDE_CORE,
-            "pyodide_core_sha",
-            "pyodide_core_bytes",
-            "recipes/pyodide.md",
-            "Pyodide runtime core",
-        ),
-    )
-    for path, sha_key, bytes_key, source, label in targets:
-        if not os.path.isfile(path):
-            continue
-        qpath = shlex.quote(path)
-        sha_cmd = f"sha256sum {qpath} | cut -d' ' -f1"
-        size_cmd = f"stat -c%s {qpath}"
-        sha = _one(sha_cmd)
-        size = _one(size_cmd)
-        if sha and size and size.isdigit():
-            facts[sha_key] = fact(sha, sha_cmd, source, f"{label} SHA-256")
-            facts[bytes_key] = fact(int(size), size_cmd, source, f"{label} byte size")
-
-
 def measure():
     """Measure all live disk and release-surface facts for Octave-Extra-Content."""
     facts: dict[str, dict[str, object]] = {}
@@ -158,8 +115,13 @@ def measure():
         )
 
     rel_cmd = (
-        "gh api 'repos/ArchivalEra/Octave-Extra-Content/releases?per_page=100' "
-        "--jq '[.[]|select(.draft==false)]|length' 2>/dev/null"
+        "python3 -c \"import json,os,urllib.request;"
+        "req=urllib.request.Request('https://api.github.com/repos/ArchivalEra/Octave-Extra-Content/releases?per_page=100',"
+        "headers={'Accept':'application/vnd.github+json','User-Agent':'oec-facts'});"
+        "tok=os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN');"
+        "tok and req.add_header('Authorization','Bearer '+tok);"
+        "data=json.loads(urllib.request.urlopen(req,timeout=30).read());"
+        "print(sum(1 for r in data if not r.get('draft')))\""
     )
     n_rel = _one(rel_cmd)
     if n_rel is not None and n_rel.isdigit():
@@ -189,7 +151,6 @@ def measure():
             "retracted assertions guarded against resurfacing",
         )
 
-    _measure_upstream_bytes(facts)
     return facts
 
 

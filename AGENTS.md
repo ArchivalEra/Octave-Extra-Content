@@ -56,5 +56,5 @@ python3 -m ruff check zreflect reflect-local        # static lint
 sh .kimi-code/hooks/selftest.sh                     # session-hook shell selftest
 ```
 
-- CI (`.github/workflows/quality-assessment.yml`) runs every active commit gate individually and marks `check_facts_replay.py` `SKIP` because several ledger commands read local `/mnt/hdd/` byte caches and `releases_published` queries GitHub API with auth (under Trust v2, `REFLECT_OFF_GATES` is anchored in `ANCHORS.json`). Locally `registry.py --run commit` always runs replay.
+- CI (`.github/workflows/quality-assessment.yml`) runs the exact same full verification suite (`registry.py --run commit --all`, `registry.py --run start-of-work --all`, `harness.py`, `ruff`, `mypy`, `selftest.sh`, `tools/*.py --selftest`, `shellcheck`) with zero skipped gates; verify locally with `act pull_request -W .github/workflows/quality-assessment.yml -P ubuntu-latest=catthehacker/ubuntu:act-latest --container-architecture linux/amd64 --action-offline-mode --use-gitignore=false` (`--use-gitignore=false` is required because this repo's whitelist `.gitignore` otherwise omits `.git/` when `act` copies the checkout) before pushing.
 - `shellcheck` runs against `.kimi-code/hooks/*.sh` under `.github/shellcheck-allowlist.md`.

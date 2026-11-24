@@ -23,13 +23,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+          check-latest: ${{ !env.ACT }}
 
       - name: Install Trust v2 & selftest deps
         run: |
-          python3 -m pip install --quiet zstandard cryptography 'ruff==0.17.3' 'mypy==1.13.0' shellcheck-py
+          python3 -m pip install --quiet zstandard cryptography ruff mypy shellcheck-py
 
       - name: Run checks
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
           : > results.tsv
@@ -43,32 +46,16 @@ jobs:
             printf '  %s: rc=%s\n' "$n" "$rc"
             if [ "$rc" -ne 0 ]; then
               any_fail=1
+              cat "/tmp/$n.log"
             fi
-          }
-          run_skip() {
-            n="$1"
-            printf '%s\tSKIP\n' "$n" >> results.tsv
-            printf '  %s: SKIP\n' "$n"
           }
 
           run_check verify-seal python3 zreflect/registry.py --verify-seal
           run_check registry-gates python3 zreflect/registry.py --gates
           run_check facts-render python3 zreflect/facts.py --check
-
-          # 4 ledger cmds hash local /mnt/hdd/ byte caches and 1 needs gh auth;
-          # under Trust v2 REFLECT_OFF_GATES is anchored in ANCHORS.json, so CI
-          # runs every active commit gate individually and marks replay SKIP.
-          run_skip replay-ci-unavailable-local-bytes
-          for g in check_facts check_i18n check_invariants check_lint check_questions \
-                   check_readme_sync check_retractions check_snapshots check_stale; do
-            run_check "$g" python3 "zreflect/$g.py"
-          done
-          run_check check_producer_tools python3 reflect-local/check_producer_tools.py
-
+          run_check registry-commit python3 zreflect/registry.py --run commit --all
           run_check registry-start python3 zreflect/registry.py --run start-of-work --all
           run_check gates-selftest python3 zreflect/harness.py
-          run_check facts-selftest python3 zreflect/facts.py --selftest
-          run_check facts-replay-selftest python3 zreflect/check_facts_replay.py --selftest
           run_check ruff-check python3 -m ruff check zreflect reflect-local
           run_check mypy-check python3 -c "import glob,os,subprocess,sys; os.environ['MYPYPATH']='zreflect'; files=sorted(glob.glob('zreflect/*.py'))+sorted(glob.glob('reflect-local/*.py')); sys.exit(subprocess.run([sys.executable,'-m','mypy']+files+['--check-untyped-defs','--ignore-missing-imports','--no-error-summary']).returncode)"
           run_check hook-shell sh .kimi-code/hooks/selftest.sh
@@ -94,7 +81,6 @@ jobs:
           if [ -f results.tsv ]; then
             while IFS=$'\t' read -r n rc; do
               if [ "$rc" = "0" ]; then badge="PASS"
-              elif [ "$rc" = "SKIP" ]; then badge="SKIP (4 ledger cmds need local byte caches + 1 needs gh auth; check_facts_replay runs locally)"
               else badge="FAIL (rc=$rc)"
               fi
               printf '| %s | %s |\n' "$n" "$badge" >> "$GITHUB_STEP_SUMMARY"
@@ -104,7 +90,7 @@ jobs:
           fi
 
       - name: Upload logs
-        if: always()
+        if: ${{ always() && !env.ACT }}
         uses: actions/upload-artifact@v4
         with:
           name: quality-logs

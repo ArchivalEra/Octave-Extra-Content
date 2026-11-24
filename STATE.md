@@ -9,24 +9,20 @@
 
 | key | value | measured at | replay cmd |
 |---|---|---|---|
-| `core_seal` | `aa2e25ce183d3ede...` | 2026-11-24T09:31:34+0800 | `python3 zreflect/registry.py --verify-seal` |
-| `docs_count` | **3** | 2026-11-24T09:31:34+0800 | `ls docs/*.md | wc -l` |
-| `llvm_bundle_bytes` | **34693729** | 2026-11-24T09:31:34+0800 | `stat -c%s /mnt/hdd/zcode-projects/LLVM-wasm/release/llvm-wasm-bundle-v0.1.3.tar.gz` |
-| `llvm_bundle_sha` | `cd6450fe7944875c...` | 2026-11-24T09:31:34+0800 | `sha256sum /mnt/hdd/zcode-projects/LLVM-wasm/release/llvm-wasm-bundle-v0.1.3.tar.gz | cut -d' ' -f1` |
-| `port_docs_count` | **1** | 2026-11-24T09:31:34+0800 | `ls port/*.md | wc -l` |
-| `pyodide_core_bytes` | **6757104** | 2026-11-24T09:31:34+0800 | `stat -c%s /mnt/hdd/octave-wasm-build/symprobe/cache/pyodide-core-314.0.7.tar.bz2` |
-| `pyodide_core_sha` | `2abdcc2e35208af4...` | 2026-11-24T09:31:34+0800 | `sha256sum /mnt/hdd/octave-wasm-build/symprobe/cache/pyodide-core-314.0.7.tar.bz2 | cut -d' ' -f1` |
-| `recipes_count` | **3** | 2026-11-24T09:31:34+0800 | `ls recipes/*.md | wc -l` |
-| `releases_published` | **14** | 2026-11-24T09:31:34+0800 | `gh api 'repos/ArchivalEra/Octave-Extra-Content/releases?per_page=100' --jq '[.[]|select(.draft==false)]|length' 2>/dev/null` |
-| `retractions_count` | **10** | 2026-11-24T09:31:34+0800 | `python3 -c "import json;print(len(json.load(open('retractions.json'))['retractions']))"` |
-| `shelf_needs_capability` | **1** | 2026-11-24T09:31:33+0800 | `grep -l '能力层需求' packages/*.json | wc -l` |
-| `shelf_oct_packs` | **0** | 2026-11-24T09:31:33+0800 | `python3 -c "import json,glob;print(sum(1 for f in glob.glob('packages/*.json') if any('oct' in (v.get('kinds') or []) for v in json.load(open(f))['versions'])))"` |
-| `shelf_packs` | **13** | 2026-11-24T09:31:33+0800 | `ls packages/*.json | wc -l` |
-| `shelf_verified` | **13** | 2026-11-24T09:31:33+0800 | `grep -l '"verified": {' packages/*.json | wc -l` |
-| `shelf_versions` | **52** | 2026-11-24T09:31:33+0800 | `python3 -c "import json,glob;print(sum(len(json.load(open(f))['versions']) for f in glob.glob('packages/*.json')))"` |
-| `tool_selftest_pass` | **47** | 2026-11-24T09:31:33+0800 | `python3 -c "import subprocess,sys;p=subprocess.run([sys.executable,'tools/forge-shelf.py','--selftest'],capture_output=True,text=True);sys.exit(p.returncode) if p.returncode else print(sum(1 for ln in p.stdout.splitlines() if ln.startswith('PASS')))"` |
+| `core_seal` | `aa2e25ce183d3ede...` | 2026-11-24T09:47:07+0800 | `python3 zreflect/registry.py --verify-seal` |
+| `docs_count` | **3** | 2026-11-24T09:47:07+0800 | `ls docs/*.md | wc -l` |
+| `port_docs_count` | **1** | 2026-11-24T09:47:07+0800 | `ls port/*.md | wc -l` |
+| `recipes_count` | **3** | 2026-11-24T09:47:07+0800 | `ls recipes/*.md | wc -l` |
+| `releases_published` | **14** | 2026-11-24T09:47:07+0800 | `python3 -c "import json,os,urllib.request;req=urllib.request.Request('https://api.github.com/repos/ArchivalEra/Octave-Extra-Content/releases?per_page=100',headers={'Accept':'application/vnd.github+json','User-Agent':'oec-facts'});tok=os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN');tok and req.add_header('Authorization','Bearer '+tok);data=json.loads(urllib.request.urlopen(req,timeout=30).read());print(sum(1 for r in data if not r.get('draft')))"` |
+| `retractions_count` | **10** | 2026-11-24T09:47:07+0800 | `python3 -c "import json;print(len(json.load(open('retractions.json'))['retractions']))"` |
+| `shelf_needs_capability` | **1** | 2026-11-24T09:47:05+0800 | `grep -l '能力层需求' packages/*.json | wc -l` |
+| `shelf_oct_packs` | **0** | 2026-11-24T09:47:05+0800 | `python3 -c "import json,glob;print(sum(1 for f in glob.glob('packages/*.json') if any('oct' in (v.get('kinds') or []) for v in json.load(open(f))['versions'])))"` |
+| `shelf_packs` | **13** | 2026-11-24T09:47:05+0800 | `ls packages/*.json | wc -l` |
+| `shelf_verified` | **13** | 2026-11-24T09:47:05+0800 | `grep -l '"verified": {' packages/*.json | wc -l` |
+| `shelf_versions` | **52** | 2026-11-24T09:47:05+0800 | `python3 -c "import json,glob;print(sum(len(json.load(open(f))['versions']) for f in glob.glob('packages/*.json')))"` |
+| `tool_selftest_pass` | **47** | 2026-11-24T09:47:05+0800 | `python3 -c "import subprocess,sys;p=subprocess.run([sys.executable,'tools/forge-shelf.py','--selftest'],capture_output=True,text=True);sys.exit(p.returncode) if p.returncode else print(sum(1 for ln in p.stdout.splitlines() if ln.startswith('PASS')))"` |
 
-16 facts.
+12 facts.
 <!-- /AUTO:FACTS -->
 
 <!-- AUTO:GATES -->
