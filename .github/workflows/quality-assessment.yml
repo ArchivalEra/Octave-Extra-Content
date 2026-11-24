@@ -1,22 +1,3 @@
-# 本地版「代码质量评估」——GitHub Code Quality 官方版在个人账号上不可用
-# （Team/Enterprise + 独立付费），用**本仓已有的判据**做等价替代：不新增 lint 规则，
-# 只把本仓已有的检查逐条跑一遍，产出可比的 PR/周报摘要（GITHUB_STEP_SUMMARY）
-# + 可下载的日志 artifact。失败如实记 rc，不伪装、不吞错。
-#
-# 与 reflect-hooks/ 的分工：pre-commit/pre-push 是门禁（本地红 = 拦下）；
-# 本 workflow 是评估报表（同命令、同判据，只做呈现与留档）。
-#
-# 检查项与来源（全部是 AGENTS.md「复跑命令」节的既有命令，零新增）：
-#   facts-render      = build/facts.py --render-doc STATE.md --check（机器块与台账一致）
-#   registry-commit   = zreflect/registry.py --run commit（发现式闸门名录，9 ran/off 三档）
-#   i18n / questions / envfile / stale / retractions / readme-sync —— registry 面内闸门
-#   gates-selftest    = env -u REFLECT_NAKED_MIN sh gates-selftest.sh（35 闸门自证，隔离旋钮）
-#   tools-selftest    = 5 个生产者工具 --selftest（pre-commit ② 同款）
-#   replay            = **CI skip**（如实标注，不伪装 PASS）：台账 14 条 cmd 里 4 条
-#                       读本机字节缓存（LLVM bundle / pyodide-core tar，/mnt/hdd/...），
-#                       1 条要 gh 认证读 release——干净 runner 无这些字节。该闸门有
-#                       官方整仓出口 REFLECT_REPLAY=off（AGENTS 在册），本地照跑。
-
 name: Code quality assessment
 
 on:
@@ -43,15 +24,16 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Install zstandard + shellcheck (selftest deps)
+      - name: Install Trust v2 & selftest deps
         run: |
-          pip install zstandard shellcheck-py
+          python3 -m pip install --quiet zstandard cryptography 'ruff==0.17.3' 'mypy==1.13.0' shellcheck-py
 
       - name: Run checks
         shell: bash
         run: |
           set +e
           : > results.tsv
+          any_fail=0
           run_check() {
             n="$1"; shift
             printf '%s\t' "$n" >> results.tsv
@@ -59,56 +41,45 @@ jobs:
             rc=$?
             printf '%s\n' "$rc" >> results.tsv
             printf '  %s: rc=%s\n' "$n" "$rc"
+            if [ "$rc" -ne 0 ]; then
+              any_fail=1
+            fi
           }
-          # 显式 skip 的闸门（不伪装成 PASS，summary 单列原因）
           run_skip() {
             n="$1"
             printf '%s\tSKIP\n' "$n" >> results.tsv
             printf '  %s: SKIP\n' "$n"
           }
 
-          # 旋钮来源（AGENTS 复跑命令同款；gh 只给 releases_published 复跑用）
-          set -a; . ./reflect-hooks/Einfacht.env; set +a
+          run_check verify-seal python3 zreflect/registry.py --verify-seal
+          run_check registry-gates python3 zreflect/registry.py --gates
+          run_check facts-render python3 zreflect/facts.py --check
 
-          # ① 机器块与台账一致（走壳）
-          run_check facts-render python3 build/facts.py --render-doc STATE.md --check
-
-          # ② replay：4 条 cmd 吃本机字节缓存 + 1 条要 gh release 读（runner 无）。
-          #    官方出口 REFLECT_REPLAY=off 让该闸门进入 off 档（registry 输出里
-          #    phase_off 可见）——CI 里如实标 SKIP，不冒充 PASS。
+          # 4 ledger cmds hash local /mnt/hdd/ byte caches and 1 needs gh auth;
+          # under Trust v2 REFLECT_OFF_GATES is anchored in ANCHORS.json, so CI
+          # runs every active commit gate individually and marks replay SKIP.
           run_skip replay-ci-unavailable-local-bytes
-          export REFLECT_REPLAY=off
+          for g in check_facts check_i18n check_invariants check_lint check_questions \
+                   check_readme_sync check_retractions check_snapshots check_stale; do
+            run_check "$g" python3 "zreflect/$g.py"
+          done
+          run_check check_producer_tools python3 reflect-local/check_producer_tools.py
 
-          # ③ registry commit 相位（含 i18n/questions/envfile/stale/retractions/
-          #    readme-sync/ab/…，发现式名录；off 是没查不是通过——summary 如实分列）
-          run_check registry-commit python3 zreflect/registry.py --run commit
-
-          # ④ 平台闸门自证（35 闸门）。⚠️ 两件必须隔离（AGENTS 在册 + 2026-11-12 CI 实测）：
-          #    a) REFLECT_NAKED_MIN（迁移期阈值会关自证的反向用例）；
-          #    b) REFLECT_MEASURE_MODULE=measure_extra_content —— 本仓数据层在仓根，
-          #       CI 干净树里 harness 夹具（改名 LEDGER.json/NOTES.md）解析它必失配
-          #       ⇒ rename_failed ok=14/17（本地全量 source 后同款，已二分实锤）。
-          #    数据层只在本地 measure 时需要，自证不需要——unsets 即干净。
-          run_check gates-selftest env -u REFLECT_NAKED_MIN -u REFLECT_MEASURE_MODULE sh gates-selftest.sh
-
-          # ⑤ 复跑（本地语义）本地跑不了，但闸门自身的判据自证必须单独留档
+          run_check registry-start python3 zreflect/registry.py --run start-of-work --all
+          run_check gates-selftest python3 zreflect/harness.py
           run_check facts-selftest python3 zreflect/facts.py --selftest
-          run_check facts-replay-selftest env -u REFLECT_NAKED_MIN python3 zreflect/check_facts_replay.py --selftest
+          run_check facts-replay-selftest python3 zreflect/check_facts_replay.py --selftest
+          run_check ruff-check python3 -m ruff check zreflect reflect-local
+          run_check mypy-check python3 -c "import glob,os,subprocess,sys; os.environ['MYPYPATH']='zreflect'; files=sorted(glob.glob('zreflect/*.py'))+sorted(glob.glob('reflect-local/*.py')); sys.exit(subprocess.run([sys.executable,'-m','mypy']+files+['--check-untyped-defs','--ignore-missing-imports','--no-error-summary']).returncode)"
+          run_check hook-shell sh .kimi-code/hooks/selftest.sh
 
-          # ⑥ 5 个生产者工具自证（pre-commit ② 同款，零新增）
-          for t in make-manifest-v4 check-release-v4 upgrade-manifest-license \
+          for t in forge-shelf make-manifest-v4 check-release-v4 upgrade-manifest-license \
                    check-contract-decoupling compare-release-payloads; do
             run_check "tool-$t" python3 "tools/$t.py" --selftest
           done
 
-          # ⑦ shellcheck（外部验证既有壳，不是新 lint）：2026-11-12 首扫 13 条
-          #    finding 全部落入 4 条惯用形规则（SC1007「CDPATH= cd」清 CDPATH 的
-          #    POSIX 惯用法、SC1090/SC1091 插件契约的运行时 source、SC2016 自证
-          #    夹具故意不展开）——逐条核源码后定性误报，allowlist 排除；排除后
-          #    rc=0（真代码零 finding）。allowlist 收录在 allowlist.txt，可审计。
-          run_check shellcheck-gates shellcheck -e SC1007,SC1090,SC1091,SC2016 \
-            reflect-hooks/einfacht-env.sh reflect-hooks/pre-commit \
-            reflect-hooks/pre-push gates-selftest.sh .kimi-code/hooks/kimi-hook
+          run_check shellcheck-gates shellcheck .kimi-code/hooks/einfacht-next.sh .kimi-code/hooks/selftest.sh
+          exit "$any_fail"
 
       - name: Publish summary
         if: always()
@@ -123,7 +94,7 @@ jobs:
           if [ -f results.tsv ]; then
             while IFS=$'\t' read -r n rc; do
               if [ "$rc" = "0" ]; then badge="PASS"
-              elif [ "$rc" = "SKIP" ]; then badge="SKIP (4 ledger cmds need local byte caches + 1 needs gh auth; gate off via REFLECT_REPLAY=off)"
+              elif [ "$rc" = "SKIP" ]; then badge="SKIP (4 ledger cmds need local byte caches + 1 needs gh auth; check_facts_replay runs locally)"
               else badge="FAIL (rc=$rc)"
               fi
               printf '| %s | %s |\n' "$n" "$badge" >> "$GITHUB_STEP_SUMMARY"
@@ -131,15 +102,6 @@ jobs:
           else
             echo "| (no results) | — |" >> "$GITHUB_STEP_SUMMARY"
           fi
-          {
-            echo ""
-            echo "Assessment uses this repository's existing gates (no new lint rules):"
-            echo "registry commit phase + gates-selftest + facts/replay selftests + 5 producer-tool"
-            echo "selftests — same commands as AGENTS.md 复跑命令 section. The replay gate is"
-            echo "**skipped honestly** in CI: 4 of 14 ledger cmds hash local byte caches"
-            echo "(LLVM bundle / pyodide-core tar), 1 needs gh auth — gate off via"
-            echo "REFLECT_REPLAY=off; locally it always runs."
-          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload logs
         if: always()

@@ -1,6 +1,6 @@
 # 悬案 04：dev 形态下 catalog 陈旧无对账（C-3）+ 顶层 version 指向 withheld 的呈现判据（C-4）
 
-**Status:** needs-triage
+**Status:** ready-for-human
 
 **Raised:** 2026-10-20（UI 钓鱼 D7/U-4/C-4 收编）
 
@@ -26,8 +26,4 @@
   - 现行为是别的（如照常可装/静默）⇒ 记缺陷投 UI，判据定为「顶层置灰 + 提示」
     并等它修后复验（rc=2）。
 
-**Settling**: `sh settle-04.sh` —— C-3 段 grep 三方信箱回执的一致性（rc=0/1），
-C-4 段跑注入变体实验出截图（rc=0/2）；两段都出结论本悬案才结。
-
-（结算件 `settle-04.sh` 尚未落盘——本悬案挂出时实验未启动；落盘与启动一并做，
-不提前声明已存在的东西。）
+**Settling:** 不存在 —— 本单第一交付物：C-3 三方路径约定确认与 C-4 catalog variant 注入实验（`settle-04.sh` 尚未落盘）。

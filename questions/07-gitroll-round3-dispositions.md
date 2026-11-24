@@ -1,9 +1,9 @@
 # 悬案 07：GitRoll 第三轮（2026-11-12）181 条明细的对账与清偿计划
 
-**Status:** needs-triage
+**Status:** ready-for-agent
 **Raised:** 2026-11-12（Shirone-Theme wo-u 通报：质量门 Passed，bugs 5 · vulns 0 · smells 176）
 **Raw:** `/tmp/gitroll-round3/Octave-Extra-Content.json`（181 条）+ `gitroll.io` scan `crGinmbPFlzUYj7LjFWm`
-**Settling:** `set -a; source reflect-hooks/Einfacht.env; set +a; python3 zreflect/registry.py --run commit` + 五工具自证全绿，且 GitRoll 下轮 own 真代码 unused/duplicated 批量清偿后计数下降 ⇒ P2 清偿结案；误报清单（5 条 BUG 型 + 2 BLOCKER 夹具）是**长期记录**不结案——它们是上游/扫描器的判据形状问题，已反哺 Einfacht #40（五仓联合证据），上游处置后此处同步记。
+**Settling:** `python3 zreflect/registry.py --run commit` -- rc=0 => commit 闸门与五工具自证全绿；结合 GitRoll 下轮 own 真代码 unused/duplicated 清偿后计数下降结案。
 
 ## 对账构成（逐类核源码，2026-11-12）
 
@@ -30,4 +30,4 @@
 
 ## Settling
 
-P2 批落地后：`set -a; source reflect-hooks/Einfacht.env; set +a; python3 zreflect/registry.py --run commit` 全绿 + 5 工具自证全绿 + GitRoll 下轮 own 真代码 unused 数降为 0 ⇒ P2 结案。误报清单（5 条 BUG 型）不结案——它们是上游/工具的判据形状问题，记录在此防下轮再骗一次。
+P2 批落地后：`python3 zreflect/registry.py --run commit --all`（含五工具与解耦闸门）全绿 + GitRoll 下轮 own 真代码 unused 数降为 0 ⇒ P2 结案。误报清单（5 条 BUG 型）不结案——它们是上游/工具的判据形状问题，记录在此防下轮再骗一次。

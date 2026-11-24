@@ -1,8 +1,8 @@
 # 悬案 06：Einfacht b815cd1→351dc7b 升级账 + STATE 裸数字迁移
 
-**Status:** needs-triage
+**Status:** resolved
 **Raised:** 2026-11-07（「额叶移除」：机制层整层换成上游 HEAD）
-**Updated:** 2026-11-08（再升级 351dc7b：B/C 结案、夹具 3→2、根因定位）
+**Updated:** 2026-11-24（升级至 Einfacht Trust v2，旧 STATE 叙事迁入 `HISTORY.md`，`STATE.md` 转为纯机器渲染，`REFLECT_NAKED_MIN` 与 `REFLECT_NO_PRINCIPLES` 退役，待办 A 结案）
 
 ## 背景
 
@@ -62,7 +62,7 @@ REFLECT_NAKED_MIN=100       python3 zreflect/check_facts.py STATE.md  ⇒ facts.
 REFLECT_NAKED_MIN=99999999  python3 zreflect/check_facts.py STATE.md  ⇒ 0 条（判据被关）
 ```
 
-**Settling:** `set -a; source reflect-hooks/Einfacht.env; set +a; env -u REFLECT_NAKED_MIN python3 zreflect/check_facts.py STATE.md` —— 逐段把 239 个数字改成 `[[键名]]` 或行内代码、删掉 `REFLECT_NAKED_MIN` 行后跑：rc=0 且 0 问题 ⇒ 结案（**两条判据一并恢复**）；仍有 `bare_number_unaccounted` ⇒ 未结案。⚠️ 命令必须先 `source` 才有 `REFLECT_FACTS=build/FACTS.json`，否则 `facts.ledger_missing` rc=2。
+**Settling:** `python3 zreflect/check_facts.py` -- rc=0 => STATE.md/AGENTS.md/PRINCIPLES.md 全部按 Trust v2 机器块与台账校验通过（待办 A 结案）；rc!=0 => 未结案。
 ⚠️ 机械转换不可行：逐 token 包反引号会破坏 `bridge/assets-loader.js:`731`-737`
 这类嵌套（`/tmp/lobotomy` 试验场实测，已放弃该路径）。**必须人工逐段判断**，
 或给每个数字补 `[[键名]]`。

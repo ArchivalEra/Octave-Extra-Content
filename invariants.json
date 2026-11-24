@@ -1,0 +1,42 @@
+{
+  "_why": [
+    "Declarative grep-level invariants for Octave-Extra-Content configuration and retired surfaces.",
+    "Replay: python3 zreflect/check_invariants.py"
+  ],
+  "checks": [
+    {
+      "path": "knobs.json",
+      "must_contain": [
+        "\"REFLECT_MEASURE_MODULE\": \"measure_extra_content\""
+      ],
+      "why": "Data-layer entry must point to reflect-local/measure_extra_content.py instead of placeholder measure_example()."
+    },
+    {
+      "path": "packages/symbolic.json",
+      "must_contain": [
+        "\"pyodide\""
+      ],
+      "must_not_contain": [
+        "\"needs\""
+      ],
+      "why": "Capability-layer dependency must stay in depends (pyodide) and never re-introduce retracted needs field (R-002)."
+    },
+    {
+      "path": "AGENTS.md",
+      "must_not_contain": [
+        "reflect-hooks/",
+        "Einfacht.env",
+        "mail-read.py"
+      ],
+      "why": "Retired hook/env/mail mechanisms must not reappear as live instructions in AGENTS.md."
+    },
+    {
+      "path": "README.md",
+      "must_not_contain": [
+        "reflect-hooks/",
+        "mail-read.py"
+      ],
+      "why": "Retired hook/mail paths must not reappear as active structure in README.md."
+    }
+  ]
+}

@@ -44,23 +44,25 @@ Octave 包市场的内容层：管包、运行时、工具链的档案事实与�
 | 宿主 | 引擎、站点、装配（按本仓的表从上游拉字节、部署到同源站点） |
 | UI | 消费面（包管理器界面、下载管理） |
 
-上游来源：gnu-octave（Octave Forge）、LLVM-wasm、Pyodide。本仓只存元数据（URL + sha256），不存字节。事实系统与闸门的复跑命令见 `AGENTS.md`。
+上游来源：gnu-octave（Octave Forge）、LLVM-wasm、Pyodide。本仓只存元数据（URL + sha256），不存字节。规则、活状态与复跑命令见 [`AGENTS.md`](AGENTS.md)、[`PRINCIPLES.md`](PRINCIPLES.md) 与 [`STATE.md`](STATE.md)；历史施工与归档文档见 [`HISTORY.md`](HISTORY.md)。
 
 ## 目录结构
 
 ```
-packages/     包档案（每包一个 JSON：版本候选/依赖/许可/upstream 索引）
-recipes/      能力层供给配方
-port/         content-list 端口规范副本（产地 = 宿主）
-tools/        出表工具（forge-shelf.py：--emit 出 content-list / --probe 探 tarball）
-              + 发布（make-manifest-v4.py / check-release-v4.py）+ 多源示例（multi-source.mjs）
-docs/         经验集（管线 / 事实系统 / 内存架构）+ 状态快照 + RELEASES.md（发布清单）
-zreflect/     Einfacht 机制层（vendored）
-build/        台账（FACTS.json / retractions.json）
-questions/    悬案（每个带可证伪的结算判据）
-mail/         跨 agent 通信（收件箱 + read/ 归档区）
-specs/        设计规格（WebMCP 重构 spec 等）
-STATE.md      活状态文档（机器维护的事实块在文末）
+packages/       包档案（每包一个 JSON：版本候选/依赖/许可/upstream 索引）
+recipes/        能力层供给配方
+port/           content-list 端口规范副本（产地 = 宿主）
+tools/          出表工具（forge-shelf.py：--emit 出 content-list / --probe 探 tarball）
+                + 发布（make-manifest-v4.py / check-release-v4.py）+ 多源示例（multi-source.mjs）
+docs/           保留技术文档（管线经验 / 内存架构 / 发布清单）
+zreflect/       Einfacht Trust v2 封签机制层（SEAL.json）
+reflect-local/  本仓扩展（hook.py / measure_extra_content.py / check_producer_tools.py / principles.json）
+FACTS.json      机器台账（ANCHORS.json 锚定；retractions.json 防回潮；invariants.json 不变量）
+questions/      悬案（每个带可证伪的结算判据）
+specs/          历史设计规格（WebMCP / Release Contract 演化记录）
+PRINCIPLES.md   机器判定原则（AUTO:RULES）
+STATE.md        活状态文档（AUTO:FACTS / AUTO:GATES，纯机器渲染）
+HISTORY.md      施工史与退役文档归档（非扫描面）
 ```
 
 ## 许可

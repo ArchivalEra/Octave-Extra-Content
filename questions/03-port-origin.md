@@ -2,7 +2,7 @@
 
 **Status:** resolved
 
-**Settling:** `grep -n '产地' port/README.md` —— 若输出写「权威产地 = **本仓**」⇒ 归本仓（rc=0）；若写「权威产地 = **宿主仓** `build/extra-content/`」⇒ 归宿主（rc=1）。
+**Settling:** `grep -q '权威产地 = 宿主仓' port/README.md` -- rc=0 => 归宿主（结案）；rc=1 => 归属漂移。
 
 ## 结论（2026-10-14 结案，宿主裁决）
 

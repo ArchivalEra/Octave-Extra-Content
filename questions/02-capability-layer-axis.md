@@ -2,7 +2,7 @@
 
 **Status:** resolved
 
-**Settling:** `tools/forge-shelf.py` —— 跑 `tools/forge-shelf.py --emit /tmp/e.json` 后读 `symbolic` 条目：`deps == ["pyodide"]` ⇒ 边落在本仓输出（rc=0，结案）；`deps == []` 或与 `cgi` 无从区分 ⇒ 边未落（rc=1，本单第一交付物 = 定落点）。
+**Settling:** `python3 -c "import json,os,subprocess,sys,tempfile;td=tempfile.TemporaryDirectory();f=os.path.join(td.name,'o.json');subprocess.run([sys.executable,'tools/forge-shelf.py','--emit',f],check=True,stdout=subprocess.DEVNULL);e=next(x for x in json.load(open(f))['packs'] if x['name']=='symbolic');sys.exit(0 if e.get('deps')==['pyodide'] else 1)"` -- rc=0 => 边落在本仓输出（结案）；rc=1 => 边未落。
 
 ## 结论（2026-10-15 结案）
 

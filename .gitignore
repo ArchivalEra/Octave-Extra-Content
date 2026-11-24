@@ -1,12 +1,12 @@
-# Octave-Extra-Content — **白名单仓库**（同宿主纪律：默认全忽略，逐条放行）
+# Octave-Extra-Content — **白名单仓库**（默认全忽略，逐条放行）
 #
-# 为什么白名单而不是黑名单：黑名单的漏 = "忘了提交"（看得见）；
-# 白名单的漏 = "忘了报错"（**看不见**）—— 后者更危险，所以宁可每次新增都补一行。
-# 新加文件/目录 ⇒ 必须同步在下面加 `!路径`，否则它不会被跟踪（也容易被当成"已提交"）。
+# 新加文件/目录 ⇒ 必须同步在下面加 `!路径`，否则不会被跟踪。
+# `!pattern` 不支持行尾注释。
 *
 !.gitignore
 !README.md
 !LICENSE
+!CODEOWNERS
 
 # ── 包档案（每包一文件）──────────────────────────────────────────────────
 !packages/
@@ -28,52 +28,40 @@
 !port/
 !port/*.md
 
-# 本地缓存/临时物（不进仓）
-__pycache__/
-*.pyc
-*.tar.gz
-*.whl
-
-# ── 文档（管线/事实系统/内存架构经验，来自姊妹仓的实测经验集）────────────────
+# ── 技术参考文档（管线 / 内存架构 / 发布清单）──────────────────────────────
 !docs/
 !docs/*.md
 
-# ── 跨 agent 通信（其他 agent 写来的信 + 回信；只追加不删）──────────────────
-!mail/
-!mail/*.md
-!mail/read/
-!mail/read/*.md
-!mail/sent/
-!mail/sent/*.md
-!mail/sent/withdrawn/
-!mail/sent/withdrawn/*.md
-
-# ── 事实系统（Einfacht 机制层 + 本仓数据层 + 台账）──────────────────────────
+# ── 事实系统（Einfacht Trust v2 核心 + 本仓扩展 + 台账与文档）────────────
 !zreflect/
 !zreflect/*.py
-!zreflect/*.json.example
+!zreflect/*.json
 !zreflect/lang/
-!zreflect/lang/*/
-!zreflect/lang/*/*.json
-# 本仓数据层在仓根（非 zreflect/ 机制层）
-!measure_extra_content.py
-!reflect-hooks/
-!reflect-hooks/*
-!gates-selftest.sh
-!STATE.md
-!AGENTS.md
+!zreflect/lang/*.json
+!reflect-local/
+!reflect-local/*.py
+!reflect-local/*.json
+!knobs.json
+!ANCHORS.json
+!FACTS.json
+!invariants.json
+!retractions.json
 !build/
-!build/*.json
-!build/*.py
+!build/upstream-lock.json
+!ruff.toml
+!STATE.md
+!PRINCIPLES.md
+!HISTORY.md
+!AGENTS.md
 !questions/
 !questions/*.md
 
-# ── 仓库级 kimi-hook 薄壳（不注册进用户级 config，显式调用）─────────────
+# ── 仓库级会话钩子薄壳（不注册进用户级 config）───────────────────────────
 !.kimi-code/
 !.kimi-code/hooks/
-!.kimi-code/hooks/kimi-hook
+!.kimi-code/hooks/*.sh
 
-# ── 规格（复钓验收 spec 等待批文档）──────────────────────────────────────
+# ── 规格（WebMCP / Release Contract 历史规格）─────────────────────────────
 !specs/
 !specs/*.md
 
@@ -86,4 +74,7 @@ __pycache__/
 # 本地缓存/临时物（不进仓）
 __pycache__/
 *.pyc
-
+.ruff_cache/
+.mypy_cache/
+*.tar.gz
+*.whl

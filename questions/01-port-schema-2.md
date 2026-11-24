@@ -2,7 +2,7 @@
 
 **Status:** resolved
 
-**Settling:** `tools/forge-shelf.py` —— 跑 `tools/forge-shelf.py --emit /tmp/emit-probe.json --allow-unverified` 后读输出的 `"schema"`：rc=0 且 schema=2 ⇒ 已对齐（结案）；rc=0 且 schema=1 ⇒ 未对齐。
+**Settling:** `python3 -c "import json,os,subprocess,sys,tempfile;td=tempfile.TemporaryDirectory();f=os.path.join(td.name,'o.json');subprocess.run([sys.executable,'tools/forge-shelf.py','--emit',f,'--allow-unverified'],check=True,stdout=subprocess.DEVNULL);d=json.load(open(f));sys.exit(0 if d.get('schema')==2 else 1)"` -- rc=0 => schema=2 已对齐（结案）；rc=1 => 未对齐。
 
 ## 结论（2026-10-14 结案）
 
