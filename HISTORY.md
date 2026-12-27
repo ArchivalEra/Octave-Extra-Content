@@ -7,6 +7,15 @@
 
 ---
 
+## 〇、2026-12-27 · 仓库清空归档：转向原生 GNU Octave `pkg` 投喂工具链
+
+- **触发原因**：上游 `Octave-Full-Wasm`（`7da14ee` / `9e35e3e`）已移除旧市场层（`assets/forge-catalog.json`、`assets/m/forge.js`、`assets/m/pkgfix.js`、`assets/data/installed_packages.m`、`build/extra-content/*`、`assets/octdir*`）及浏览器内 LLVM 编译管线（`de839f5`），改用原生 GNU Octave `pkg`（`OctaveAssets.installPackage(input, opts)` + `<pkg>-<ver>-{wasm32,wasm64}-api-v61.tar.gz` 预编译二进制包，零 `src/`、零 symlink、`PKG_ADD autoload()`、`dylink.0` 架构强校验）。
+- **仓库新定位**：不再维护旧市场档案与 `content-list` 协议，清空后从零设计**原生 `pkg` 投喂工具链**。
+- **归档边界**：旧全量文件保留在 Git 历史（清空前最后提交 `615567c`，不含未提交的 `suite_seq=46` 中间态升级），可随时用 `git show 615567c:<路径>` 查阅或取回（例如旧 `LICENSE`、`tools/make-manifest-v4.py`、`recipes/pyodide.md`、`recipes/msl.md` 等）。
+- **清空前 Einfacht 升级记录**：当日已将旧仓成功升至 `Einfacht` `ef7b4c6`（`suite_seq=46`，OIDC `attest-suite` 通过）并完成 `#2`–`#10` 审批；因决定全仓清空重来，该升级随旧文件一并移除，待新骨架就绪后按 `suite_seq=46` 干净初始化。
+
+---
+
 ## 一、2026-11-24 · Einfacht Trust v2 升级、文档收拢与 `mail/` 系统退役
 
 - 机制层从 `b815cd1`/`351dc7b` 升级至 Trust v2（`zreflect/SEAL.json` + `ANCHORS.json` + `knobs.json` + `reflect-local/`）。
