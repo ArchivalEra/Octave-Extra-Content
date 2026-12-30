@@ -1,0 +1,57 @@
+{
+  "schema": "l2.1",
+  "name": "Octave-Extra-Content",
+  "version": "0.1.0",
+  "copyright": "Copyright (C) 2026 ArchivalEra",
+  "license": "AGPL-3.0-or-later",
+  "licenseUrl": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "localLicense": "LICENSE",
+  "source": "https://github.com/ArchivalEra/Octave-Extra-Content/tree/3215f6c618fd2083cac9e663051c83ebd0ee2904",
+  "components": {
+    "octave-extra-content-docs-and-schemas": {
+      "name": "octave-extra-content-docs-and-schemas",
+      "version": "0.1.0",
+      "kind": "data",
+      "copyright": "Copyright (C) 2026 ArchivalEra",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "localLicense": "LICENSES/CC-BY-4.0.txt"
+    },
+    "static-contract-check-license-l2": {
+      "name": "static-contract-check-license-l2",
+      "version": "bdc7cdb",
+      "kind": "code",
+      "copyright": "Copyright (C) 2026 ArchivalEra",
+      "license": "AGPL-3.0-or-later",
+      "licenseUrl": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "localLicense": "LICENSES/static-contract-AGPL-3.0.txt",
+      "source": "https://github.com/ArchivalEra/Static-Contract/tree/bdc7cdba3a7acdc53f8ccf7408dd80aac1d3547e"
+    },
+    "spdx-license-list-data": {
+      "name": "spdx-license-list-data",
+      "version": "4103e93",
+      "kind": "data",
+      "copyright": "Copyright (c) SPDX Contributors",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "osadl-matrixseq": {
+      "name": "osadl-matrixseq",
+      "version": "2026-10-22",
+      "kind": "data",
+      "copyright": "Copyright (c) OSADL eG",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "localLicense": "LICENSES/CC-BY-4.0.txt"
+    },
+    "ort-license-classifications": {
+      "name": "ort-license-classifications",
+      "version": "92675f1",
+      "kind": "data",
+      "copyright": "Copyright (c) ORT Project Authors",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "localLicense": "LICENSES/Apache-2.0.txt"
+    }
+  }
+}
