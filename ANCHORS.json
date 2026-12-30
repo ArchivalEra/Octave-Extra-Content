@@ -1,0 +1,20 @@
+{
+  "approver_pub": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAvf9ckQEI6CkK30ookgtqjT6I3H0PXzo6ov25212pyDQ=\n-----END PUBLIC KEY-----\n",
+  "knobs_sha256": "e8dcd6a2d95ecda0ff26ac6f0e3fd986ccd4f501e66daec538c70a1f5cf89498",
+  "local_scripts": {
+    "reflect-local/check_feed_contract.py": "32f9a1853bcc99d67306be9ee42c49d99631f221ce5d896134f68c63b38d4296",
+    "reflect-local/check_license.py": "6808c77b3a82c373d969ac4b8ff47673dad84d445e520e6885d1170623ac29ff",
+    "reflect-local/hook.py": "4d32a1c412dcea2fcecd328cf89753d8fed43025118dd377678370296424ecf3"
+  },
+  "policy_files": {
+    "reflect-local/ruff.toml": "63e817576b8d243014ef85084d10f1b183658c093aa6ad7754e1caa6e38617d1",
+    "secrets.json": "c7d8f064780e6b6d6d6bd25cca46eafeb42aa2a86314cbadeeab19733f7e1290"
+  },
+  "questions": {
+    "questions/01-example.md": "503052d761597bcf6bd8adab1c18fc97d0859b1c7373463d43e2b3149e46a72e"
+  },
+  "repo": "ArchivalEra/Octave-Extra-Content",
+  "revoked_ids": [],
+  "schema": 2,
+  "suite_tree_sha256": "cafe584b17c1a53711d8459fd1086d6b7e7637d227aed8735aa415aae34673b0"
+}

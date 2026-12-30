@@ -1,0 +1,28 @@
+{
+ "files": {
+  "zreflect/check_facts.py": "1f8dc4c85adafea96df4b05660b239fcbccd9d9c09888bfb2129159633fc578a",
+  "zreflect/check_facts_replay.py": "4c32d5ec095c8d4546331be90024006a09d3ccef287a45423ca8412d4514e061",
+  "zreflect/check_history.py": "cc77562c4a4029db775885b9b8cfb6dc6e41741176b922b48b4a76120a2e0437",
+  "zreflect/check_i18n.py": "4d628583945e5029395ac06c72ca7d931738a4cff8f759798d7ac6dbd836d21c",
+  "zreflect/check_questions.py": "73fd8d85220283b4958b1ff40567c5e430aeafae93d2f66d60d968e680c7a4f5",
+  "zreflect/check_readme_sync.py": "1697e0a6114324e79e20d05068ae5f2e82604b3fe61c12833ed8c041abb9eb80",
+  "zreflect/check_secrets.py": "805b2446bdd7e008d2dabe6d43ada5271ce36067ccf798ebb25c95fb79b66920",
+  "zreflect/check_snapshots.py": "1d722fd820dd4c7c2177a694d0bf1a36eb5d1e01baa52b1850dfe50056f0e8ce",
+  "zreflect/check_stale.py": "ffcdde80109ad0daa4bd6b6e53766c5bc122f783ce4acb3f4a586e474438e94a",
+  "zreflect/doc.py": "7e9309a8c814d9116dc5d211c661d04bea8500c1416604ea25a8f79efca25d99",
+  "zreflect/doctor.py": "b727babf0561722b99740b2011931a4aabcae6a646e5a00263510295ab96751b",
+  "zreflect/facts.py": "37c2dbbc64c9d3cb1d85aecda652531ff682332fdbfa185c8c4807b42b5d0d01",
+  "zreflect/harness.py": "16d8057e657083ff364477177d67e539cfd6bbe403e4bf57c6eecbb96f26a61e",
+  "zreflect/hook.py.tmpl": "4d32a1c412dcea2fcecd328cf89753d8fed43025118dd377678370296424ecf3",
+  "zreflect/i18n.py": "dbc77d49ada5703812fb2a679ef7faeeb3faeb41734ef6ad8f92b62b318bcabd",
+  "zreflect/knobs.py": "95f63c9fc15d20c3a2ad8d99cf63e6eb8462cc8e05ae31ddc440cc8b87f07546",
+  "zreflect/lang/de.json": "3bde7a46734ad2404c914eb6c77be81aa10488ffaf0df0778458036c14445ead",
+  "zreflect/lang/en.json": "a93e3c91b404e6481277aee901663e280b39f94ca90bc294511dec987f3a567e",
+  "zreflect/lang/zh.json": "508c5ba37b239d247c8cba8c798f5e4c2ecddd4d16a1b8729840669c00c0e87c",
+  "zreflect/next.py": "b21f3be395d6355345788b5451e6f719d9df2d6010e57e74314cc31cf674c088",
+  "zreflect/steps.py": "05fe805a3d6d6c4354c479fdc76512b8d0a87df71aecd324af02ee36ede8578a",
+  "zreflect/trust.py": "605c2df2a5c63813c0d29bc34355769bf8106e2427af5ea8d47d6dd50af786b4",
+  "zreflect/trust_core.py": "c878bfcdf5b041500c568fb298c712b0f9fcd5bb074ff9b2579ddc7b0e862eb5"
+ },
+ "tree_sha256": "cafe584b17c1a53711d8459fd1086d6b7e7637d227aed8735aa415aae34673b0"
+}

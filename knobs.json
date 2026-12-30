@@ -1,0 +1,18 @@
+{
+  "REFLECT_GATES": [
+    {"argv": ["{python}", "zreflect/check_facts.py"], "continue": true},
+    {"argv": ["{python}", "zreflect/check_i18n.py"], "continue": true},
+    {"argv": ["{python}", "zreflect/check_readme_sync.py"], "continue": true},
+    {"argv": ["{python}", "zreflect/check_secrets.py"], "continue": true},
+    {"argv": ["{python}", "zreflect/check_snapshots.py"], "continue": true},
+    {"argv": ["{python}", "zreflect/check_stale.py"], "continue": true},
+    {"argv": ["{python}", "zreflect/check_history.py"], "continue": true},
+    {"argv": ["{python}", "reflect-local/check_feed_contract.py"], "continue": true},
+    {"argv": ["{python}", "reflect-local/check_license.py"], "continue": true},
+    {"argv": ["{python}", "zreflect/check_facts_replay.py"]},
+    {"argv": ["{python}", "zreflect/check_questions.py"]}
+  ],
+  "REFLECT_HISTORY": "HISTORY",
+  "REFLECT_OFF_GATES": "doctor.py",
+  "REFLECT_RUFF": "reflect-local/ruff.toml"
+}
